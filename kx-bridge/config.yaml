@@ -1,6 +1,6 @@
 name: KX-Bridge
 description: Anycubic Kobra X – Moonraker Bridge für OrcaSlicer (1.0.0-rc1)
-version: "0.3.0"
+version: "0.4.0"
 slug: kx_bridge
 url: https://gitea.it-drui.de/viewit/KX-Bridge-Release
 arch:
@@ -23,6 +23,9 @@ ports_description:
   7128/tcp: Moonraker-API (Drucker 4)
   7129/tcp: Moonraker-API (Drucker 5)
   7130/tcp: Moonraker-API (Drucker 6)
+map:
+  - type: addon_config
+    read_only: false
 ingress: true
 ingress_port: 8099
 ingress_stream: true

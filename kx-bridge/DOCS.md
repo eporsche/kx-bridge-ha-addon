@@ -37,9 +37,25 @@ weiterhin über den direkten Port 7125.
 
 ## Daten
 
-Konfiguration (`config.ini`, eigene Plugins) und Laufzeitdaten liegen im
-Add-on-Volume unter `/data/config` und `/data/data`. Sie überstehen Neustarts,
-Neuaufbau und Updates und sind in Home-Assistant-Backups enthalten.
+Die Konfiguration (`config.ini`, eigene Plugins) liegt im
+Add-on-Konfigurationsordner. Im File-Editor oder per Samba ist er unter
+`/addon_configs/<id>_kx_bridge/` zu finden. Laufzeitdaten liegen im internen
+Add-on-Volume unter `/data/data`. Beides übersteht Neustarts, Neuaufbau und
+Updates und ist in Home-Assistant-Backups enthalten.
+
+Bis Version 0.3.0 lag die Konfiguration unter `/data/config`. Beim ersten Start
+ab 0.4.0 wird sie automatisch übernommen.
+
+## Drucker-IP ändern
+
+Die Bridge 1.0.0-rc1 übernimmt eine in den UI-Einstellungen geänderte IP nicht,
+sobald ein Drucker über *„+ Add printer“* angelegt wurde. Dann gilt die IP aus
+der Sektion `[printer_N]` in der `config.ini`. So änderst du sie:
+
+1. `config.ini` im File-Editor unter `/addon_configs/<id>_kx_bridge/` öffnen.
+2. In der Sektion des Druckers (`[printer_1]`, `[printer_2]`, …) den Wert
+   `printer_ip` anpassen.
+3. Das Add-on neu starten.
 
 ## Bridge-Version
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Konfiguration (`config.ini`, eigene Plugins) liegt jetzt in `addon_config` und
+  ist im File-Editor bzw. per Samba unter `/addon_configs/<slug>_kx_bridge/`
+  erreichbar, z. B. um die Drucker-IP direkt zu ändern
+- Eine bestehende Konfiguration aus `/data/config` wird beim ersten Start
+  automatisch übernommen
+
 ## 0.3.0
 
 - Basis-Image von `kx-bridge:testing` auf das Release `kx-bridge:1.0.0-rc1`

@@ -1,14 +1,26 @@
 #!/bin/sh
 # Startskript des Home-Assistant-Add-ons.
-# - Persistenz: /app/config und /app/data zeigen auf das Add-on-Volume /data.
+# - Persistenz: /app/config zeigt auf /config (addon_config, im File-Editor
+#   unter /addon_configs/<slug>/ sichtbar), /app/data auf das Volume /data.
 # - Neustart: Die Bridge beendet sich bei "Save & Restart" mit Exit-Code 0 und
 #   erwartet einen Neustart durch Docker; hier übernimmt das die Schleife.
 set -u
 
-CONFIG_DIR=/data/config
+CONFIG_DIR=/config
+LEGACY_CONFIG_DIR=/data/config
 DATA_DIR=/data/data
 
-mkdir -p "$CONFIG_DIR/plugins" "$DATA_DIR"
+mkdir -p "$CONFIG_DIR" "$DATA_DIR"
+
+# Bis 0.3.0 lag die Konfiguration im internen Volume unter /data/config.
+# Einmalig nach /config übernehmen, das alte Verzeichnis bleibt als Sicherung.
+if [ -d "$LEGACY_CONFIG_DIR" ] && [ ! -e "$CONFIG_DIR/config.ini" ]; then
+    echo "[addon] Übernehme Konfiguration aus $LEGACY_CONFIG_DIR nach $CONFIG_DIR ..."
+    cp -an "$LEGACY_CONFIG_DIR/." "$CONFIG_DIR/" \
+        && mv "$LEGACY_CONFIG_DIR" "$LEGACY_CONFIG_DIR.migrated"
+fi
+
+mkdir -p "$CONFIG_DIR/plugins"
 
 # Verzeichnis aus dem Image durch einen Symlink auf das Volume ersetzen.
 # Mitgelieferte Dateien (config.ini.example) werden übernommen, ohne
